@@ -10,7 +10,12 @@ namespace AQI.Interview.API.Controllers
     [Route("api/[controller]")]
     public class MeasurementsController : ControllerBase
     {
-        private readonly IMeasurementRepository _repository = new MeasurementRepository();
+        private readonly IMeasurementRepository _repository;
+
+        public MeasurementsController(IMeasurementRepository repository)
+        {
+            _repository = repository;
+        }
 
         // GET: api/measurements
         [HttpGet]
